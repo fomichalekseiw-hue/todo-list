@@ -29,7 +29,12 @@ export function AuthProvider({ children }) {
                 setToken(data.csrfToken);
                 return { success: true };
             }
-            return { success: false, error: `Authentication failed: ${data?.message}` };
+            return {
+                success: false,
+                error: res.status === 401
+                    ? 'Invalid email or password.'
+                    : 'Login failed. Please try again.',
+            };
 
         } catch {
             return { success: false, error: 'Network error during login' };

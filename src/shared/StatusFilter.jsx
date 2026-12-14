@@ -15,14 +15,14 @@ function StatusFilter() {
 
         nextParams.set('page', '0');
         if (!nextParams.get('limit')) {
-            nextParams.set('limit', '99');
+            nextParams.set('limit', '10');
         }
 
         setSearchParams(nextParams);
     };
 
     return (
-        <div>
+        <div className="field">
             <label htmlFor="statusFilter">Show:</label>
             <select
                 id="statusFilter"

@@ -1,0 +1,57 @@
+.item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.checkbox {
+    appearance: none;
+    display: grid;
+    place-content: center;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.checkbox:checked {
+    background: var(--green);
+    border-color: var(--green);
+}
+
+.checkbox:checked::before {
+    content: '\2713';
+    color: white;
+    font-weight: bold;
+}
+
+.title {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.completed .title {
+    color: var(--gray);
+    text-decoration: line-through;
+}
+
+.editForm {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    flex: 1;
+}
+
+.editForm label {
+    width: 100%;
+}

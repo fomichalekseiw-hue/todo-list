@@ -33,6 +33,7 @@ export const initialTodoState = {
     sortDirection: 'desc',
     filterTerm: '',
     dataVersion: 0,
+    hasNextPage: false,
 };
 
 export function todoReducer(state, action) {
@@ -52,6 +53,7 @@ export function todoReducer(state, action) {
                 ...state,
                 isTodoListLoading: false,
                 todoList: action.payload.todos,
+                hasNextPage: action.payload.hasNextPage,
                 filterError: '',
             };
 
@@ -59,6 +61,7 @@ export function todoReducer(state, action) {
             return {
                 ...state,
                 isTodoListLoading: false,
+                hasNextPage: false,
                 ...(action.payload.isFilterError
                     ? { filterError: action.payload.message }
                     : { error: action.payload.message }),

@@ -24,10 +24,15 @@ function Logoff() {
 
     return (
         <div>
-            <button onClick={handleLogoff} disabled={isLoggingOff}>
+            <button
+                type="button"
+                className="button-secondary"
+                onClick={handleLogoff}
+                disabled={isLoggingOff}
+            >
                 {isLoggingOff ? 'Logging off...' : 'Log Off'}
             </button>
-            {logoffError && <p>{logoffError}</p>}
+            {logoffError && <p className="alert" role="alert">{logoffError}</p>}
         </div>
     );
 }

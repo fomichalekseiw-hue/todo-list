@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router';
 import { useAuth } from '../contexts/AuthContext.jsx';
+import styles from './LoginPage.module.css';
 
 function LoginPage() {
     const { login, isAuthenticated } = useAuth();
@@ -34,35 +35,42 @@ function LoginPage() {
     }
 
     return (
-        <form onSubmit={handleSubmit}>
-            {authError && <div>{authError}</div>}
+        <section className={`card ${styles.login}`}>
+            <h2>Log in</h2>
+            <form onSubmit={handleSubmit} className={styles.form}>
+                {authError && <p className="alert" role="alert">{authError}</p>}
 
-            <div>
-                <label htmlFor="email">Email</label>
-                <input
-                    id="email"
-                    type="email"
-                    value={email}
-                    onChange={event => setEmail(event.target.value)}
-                    required
-                />
-            </div>
+                <div className="field">
+                    <label htmlFor="email">Email</label>
+                    <input
+                        id="email"
+                        type="email"
+                        value={email}
+                        onChange={event => setEmail(event.target.value)}
+                        autoComplete="email"
+                        maxLength={254}
+                        required
+                    />
+                </div>
 
-            <div>
-                <label htmlFor="password">Password</label>
-                <input
-                    id="password"
-                    type="password"
-                    value={password}
-                    onChange={event => setPassword(event.target.value)}
-                    required
-                />
-            </div>
+                <div className="field">
+                    <label htmlFor="password">Password</label>
+                    <input
+                        id="password"
+                        type="password"
+                        value={password}
+                        onChange={event => setPassword(event.target.value)}
+                        autoComplete="current-password"
+                        maxLength={128}
+                        required
+                    />
+                </div>
 
-            <button type="submit" disabled={isLoggingOn}>
-                {isLoggingOn ? 'Logging in...' : 'Log On'}
-            </button>
-        </form>
+                <button type="submit" disabled={isLoggingOn}>
+                    {isLoggingOn ? 'Logging in...' : 'Log In'}
+                </button>
+            </form>
+        </section>
     );
 }
 

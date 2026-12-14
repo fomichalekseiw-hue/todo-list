@@ -1,0 +1,15 @@
+.header {
+    background: white;
+    border-bottom: 1px solid var(--border);
+}
+
+.inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0.5rem 1rem;
+}

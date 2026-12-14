@@ -1,6 +1,6 @@
 function AboutPage() {
     return (
-        <div>
+        <section className="card">
             <h2>About Todo List</h2>
             <p>A simple app to keep track of your daily tasks.</p>
 
@@ -18,7 +18,7 @@ function AboutPage() {
                 <li>React Router</li>
                 <li>Vite</li>
             </ul>
-        </div>
+        </section>
     );
 }
 

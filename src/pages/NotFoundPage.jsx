@@ -2,7 +2,7 @@ import { Link } from 'react-router';
 
 function NotFoundPage() {
     return (
-        <div>
+        <section className="card">
             <h2>404: Page Not Found</h2>
             <p>The page you are looking for doesn't exist.</p>
             <ul>
@@ -10,7 +10,7 @@ function NotFoundPage() {
                 <li><Link to="/todos">Go to Todos</Link></li>
                 <li><Link to="/about">About this app</Link></li>
             </ul>
-        </div>
+        </section>
     );
 }
 
