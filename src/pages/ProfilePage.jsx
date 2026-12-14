@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext.jsx';
+import styles from './ProfilePage.module.css';
 
 function ProfilePage() {
     const { email, token } = useAuth();
@@ -21,10 +22,14 @@ function ProfilePage() {
                     credentials: 'include',
                 };
 
-                const response = await fetch('/api/tasks', options);
+                const response = await fetch('/api/tasks?limit=1000', options);
 
                 if (response.status === 401) {
                     throw new Error('Unauthorized');
+                }
+                if (response.status === 404) {
+                    setTodoStats({ total: 0, completed: 0, active: 0 });
+                    return;
                 }
                 if (!response.ok) {
                     throw new Error('Failed to fetch todos');
@@ -51,33 +56,53 @@ function ProfilePage() {
         todoStats.total > 0 ? Math.round((todoStats.completed / todoStats.total) * 100) : 0;
 
     return (
-        <div>
+        <>
             <h2>Profile</h2>
 
-            <section>
+            <section className="card">
                 <h3>Account</h3>
-                <p>Email: {email}</p>
+                <p>Email: <strong>{email}</strong></p>
                 <p>Status: {token ? 'Logged in' : 'Logged out'}</p>
             </section>
 
-            <section>
+            <section className="card">
                 <h3>Todo Statistics</h3>
                 {loading ? (
-                    <p>Loading statistics...</p>
+                    <p className="status-message" aria-live="polite">Loading statistics...</p>
                 ) : error ? (
-                    <p>{error}</p>
+                    <p className="alert" role="alert">{error}</p>
                 ) : (
-                    <div>
-                        <p>Total: {todoStats.total}</p>
-                        <p>Completed: {todoStats.completed}</p>
-                        <p>Active: {todoStats.active}</p>
+                    <>
+                        <div className={styles.stats}>
+                            <div className={styles.stat}>
+                                <span className={styles.number}>{todoStats.total}</span>
+                                Total
+                            </div>
+                            <div className={styles.stat}>
+                                <span className={styles.number}>{todoStats.completed}</span>
+                                Completed
+                            </div>
+                            <div className={styles.stat}>
+                                <span className={styles.number}>{todoStats.active}</span>
+                                Active
+                            </div>
+                        </div>
+
                         {todoStats.total > 0 && (
-                            <p>Completion: {completionPercent}%</p>
+                            <>
+                                <progress
+                                    className={styles.progress}
+                                    value={todoStats.completed}
+                                    max={todoStats.total}
+                                    aria-label="Completion"
+                                />
+                                <p>{completionPercent}% completed</p>
+                            </>
                         )}
-                    </div>
+                    </>
                 )}
             </section>
-        </div>
+        </>
     );
 }
 

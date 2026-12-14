@@ -9,13 +9,17 @@ export const TODO_ACTIONS = {
     ADD_TODO_SUCCESS: 'ADD_TODO_SUCCESS',
     ADD_TODO_ERROR: 'ADD_TODO_ERROR',
 
-    COMPLETE_TODO_START: 'COMPLETE_TODO_START',
-    COMPLETE_TODO_SUCCESS: 'COMPLETE_TODO_SUCCESS',
-    COMPLETE_TODO_ERROR: 'COMPLETE_TODO_ERROR',
+    TOGGLE_TODO_START: 'TOGGLE_TODO_START',
+    TOGGLE_TODO_SUCCESS: 'TOGGLE_TODO_SUCCESS',
+    TOGGLE_TODO_ERROR: 'TOGGLE_TODO_ERROR',
 
     UPDATE_TODO_START: 'UPDATE_TODO_START',
     UPDATE_TODO_SUCCESS: 'UPDATE_TODO_SUCCESS',
     UPDATE_TODO_ERROR: 'UPDATE_TODO_ERROR',
+
+    DELETE_TODO_START: 'DELETE_TODO_START',
+    DELETE_TODO_SUCCESS: 'DELETE_TODO_SUCCESS',
+    DELETE_TODO_ERROR: 'DELETE_TODO_ERROR',
 
     SET_SORT: 'SET_SORT',
     SET_FILTER: 'SET_FILTER',
@@ -33,6 +37,7 @@ export const initialTodoState = {
     sortDirection: 'desc',
     filterTerm: '',
     dataVersion: 0,
+    hasNextPage: false,
 };
 
 export function todoReducer(state, action) {
@@ -52,6 +57,7 @@ export function todoReducer(state, action) {
                 ...state,
                 isTodoListLoading: false,
                 todoList: action.payload.todos,
+                hasNextPage: action.payload.hasNextPage,
                 filterError: '',
             };
 
@@ -59,6 +65,7 @@ export function todoReducer(state, action) {
             return {
                 ...state,
                 isTodoListLoading: false,
+                hasNextPage: false,
                 ...(action.payload.isFilterError
                     ? { filterError: action.payload.message }
                     : { error: action.payload.message }),
@@ -87,21 +94,23 @@ export function todoReducer(state, action) {
                 error: action.payload.message,
             };
 
-        case TODO_ACTIONS.COMPLETE_TODO_START:
+        case TODO_ACTIONS.TOGGLE_TODO_START:
             return {
                 ...state,
                 todoList: state.todoList.map(todo =>
-                    todo.id === action.payload.id ? { ...todo, isCompleted: true } : todo
+                    todo.id === action.payload.id
+                        ? { ...todo, isCompleted: action.payload.isCompleted }
+                        : todo
                 ),
             };
 
-        case TODO_ACTIONS.COMPLETE_TODO_SUCCESS:
+        case TODO_ACTIONS.TOGGLE_TODO_SUCCESS:
             return {
                 ...state,
                 dataVersion: state.dataVersion + 1,
             };
 
-        case TODO_ACTIONS.COMPLETE_TODO_ERROR:
+        case TODO_ACTIONS.TOGGLE_TODO_ERROR:
             return {
                 ...state,
                 todoList: state.todoList.map(todo =>
@@ -133,6 +142,29 @@ export function todoReducer(state, action) {
                 ),
                 error: action.payload.message,
             };
+
+
+        case TODO_ACTIONS.DELETE_TODO_START:
+            return {
+                ...state,
+                todoList: state.todoList.filter(todo => todo.id !== action.payload.id),
+            };
+
+        case TODO_ACTIONS.DELETE_TODO_SUCCESS:
+            return {
+                ...state,
+                dataVersion: state.dataVersion + 1,
+            };
+
+        case TODO_ACTIONS.DELETE_TODO_ERROR: {
+            const restoredList = [...state.todoList];
+            restoredList.splice(action.payload.index, 0, action.payload.originalTodo);
+            return {
+                ...state,
+                todoList: restoredList,
+                error: action.payload.message,
+            };
+        }
 
 
         case TODO_ACTIONS.SET_SORT:

@@ -1,0 +1,26 @@
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    text-align: center;
+}
+
+.stat {
+    padding: 1rem 0.5rem;
+    background: var(--bg);
+    border-radius: var(--radius);
+}
+
+.number {
+    display: block;
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.progress {
+    width: 100%;
+    height: 1rem;
+    margin-top: 1.5rem;
+    accent-color: var(--green);
+}
