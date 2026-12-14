@@ -71,6 +71,16 @@ button:hover:not(:disabled) {
     background: var(--bg);
 }
 
+.button-danger {
+    background: white;
+    color: var(--red);
+    border-color: var(--red);
+}
+
+.button-danger:hover:not(:disabled) {
+    background: var(--red-light);
+}
+
 button:disabled {
     background: var(--gray);
     border-color: var(--gray);

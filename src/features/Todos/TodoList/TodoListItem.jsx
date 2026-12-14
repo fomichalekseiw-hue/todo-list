@@ -6,7 +6,7 @@ import {
 } from '../../../utils/todoValidation.js';
 import styles from './TodoListItem.module.css';
 
-function TodoListItem({ todo, onCompleteTodo, onUpdateTodo }) {
+function TodoListItem({ todo, onToggleTodo, onUpdateTodo, onDeleteTodo }) {
     const [isEditing, setIsEditing] = useState(false);
     const [workingTitle, setWorkingTitle] = useState(todo.title);
 
@@ -29,6 +29,12 @@ function TodoListItem({ todo, onCompleteTodo, onUpdateTodo }) {
             title: workingTitle.trim(),
         });
         setIsEditing(false);
+    };
+
+    const handleDelete = () => {
+        if (window.confirm(`Delete "${todo.title}"? This cannot be undone.`)) {
+            onDeleteTodo(todo.id);
+        }
     };
 
     const itemClass = todo.isCompleted
@@ -62,8 +68,8 @@ function TodoListItem({ todo, onCompleteTodo, onUpdateTodo }) {
                         id={`checkbox-${todo.id}`}
                         className={styles.checkbox}
                         checked={todo.isCompleted}
-                        onChange={() => onCompleteTodo(todo.id)}
-                        aria-label={`Mark "${todo.title}" as completed`}
+                        onChange={() => onToggleTodo(todo.id)}
+                        aria-label={`Mark "${todo.title}" as ${todo.isCompleted ? 'active' : 'completed'}`}
                     />
                     <span className={styles.title}>{todo.title}</span>
                     <button
@@ -73,6 +79,14 @@ function TodoListItem({ todo, onCompleteTodo, onUpdateTodo }) {
                         aria-label={`Edit "${todo.title}"`}
                     >
                         Edit
+                    </button>
+                    <button
+                        type="button"
+                        className="button-danger"
+                        onClick={handleDelete}
+                        aria-label={`Delete "${todo.title}"`}
+                    >
+                        Delete
                     </button>
                 </>
             )}

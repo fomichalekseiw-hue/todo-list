@@ -6,7 +6,7 @@ function AboutPage() {
 
             <h3>Features</h3>
             <ul>
-                <li>Add, edit and complete todos</li>
+                <li>Add, edit, complete and delete todos</li>
                 <li>Sort by date or title, search by text</li>
                 <li>Filter by status: all, active, completed</li>
                 <li>User accounts with login and logout</li>

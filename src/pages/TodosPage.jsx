@@ -149,12 +149,14 @@ function TodosPage() {
         }
     }
 
-    async function completeTodo(id) {
+    async function toggleTodo(id) {
         const originalTodo = todoList.find(todo => todo.id === id);
 
         if (!originalTodo) return;
 
-        dispatch({ type: TODO_ACTIONS.COMPLETE_TODO_START, payload: { id } });
+        const isCompleted = !originalTodo.isCompleted;
+
+        dispatch({ type: TODO_ACTIONS.TOGGLE_TODO_START, payload: { id, isCompleted } });
 
         try {
             const response = await fetch(`/api/tasks/${id}`, {
@@ -163,21 +165,50 @@ function TodosPage() {
                     'Content-Type': 'application/json',
                     'X-CSRF-TOKEN': token,
                 },
-                body: JSON.stringify({
-                    isCompleted: true
-                }),
+                body: JSON.stringify({ isCompleted }),
                 credentials: 'include',
             });
 
             if (!response.ok) {
-                throw new Error('Failed to complete todo');
+                throw new Error('Failed to update todo status');
             }
-            dispatch({ type: TODO_ACTIONS.COMPLETE_TODO_SUCCESS });
+            dispatch({ type: TODO_ACTIONS.TOGGLE_TODO_SUCCESS });
 
         } catch (error) {
             dispatch({
-                type: TODO_ACTIONS.COMPLETE_TODO_ERROR,
-                payload: { originalTodo, message: `Error completing todo: ${error.message}` },
+                type: TODO_ACTIONS.TOGGLE_TODO_ERROR,
+                payload: { originalTodo, message: `Error updating todo status: ${error.message}` },
+            });
+        }
+    }
+
+    async function deleteTodo(id) {
+        const index = todoList.findIndex(todo => todo.id === id);
+
+        if (index === -1) return;
+
+        const originalTodo = todoList[index];
+
+        dispatch({ type: TODO_ACTIONS.DELETE_TODO_START, payload: { id } });
+
+        try {
+            const response = await fetch(`/api/tasks/${id}`, {
+                method: 'DELETE',
+                headers: {
+                    'X-CSRF-TOKEN': token,
+                },
+                credentials: 'include',
+            });
+
+            if (!response.ok) {
+                throw new Error('Failed to delete todo');
+            }
+            dispatch({ type: TODO_ACTIONS.DELETE_TODO_SUCCESS });
+
+        } catch (error) {
+            dispatch({
+                type: TODO_ACTIONS.DELETE_TODO_ERROR,
+                payload: { originalTodo, index, message: `Error deleting todo: ${error.message}` },
             });
         }
     }
@@ -294,7 +325,8 @@ function TodosPage() {
 
             <TodoList
                 todoList={todoList}
-                onCompleteTodo={completeTodo}
+                onToggleTodo={toggleTodo}
+                onDeleteTodo={deleteTodo}
                 onUpdateTodo={updateTodo}
                 dataVersion={dataVersion}
                 statusFilter={statusFilter}

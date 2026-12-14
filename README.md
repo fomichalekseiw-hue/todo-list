@@ -1,6 +1,6 @@
 # Todo List
 
-A task management app built with React. Users can log in, add, edit and complete
+A task management app built with React. Users can log in, add, edit, complete and delete
 todos, sort and search them, filter by status, and see their progress on a profile page.
 
 Built as the final project of the Code the Dream React course.
@@ -14,7 +14,7 @@ Built as the final project of the Code the Dream React course.
 ## Features
 
 - Log in and log out with protected routes
-- Add, edit and complete todos with instant UI updates
+- Add, edit, complete (and un-complete) and delete todos with instant UI updates
 - Sort by creation date or title, ascending or descending
 - Search todos by title (debounced to limit API calls)
 - Filter by status: all, active, completed
@@ -84,8 +84,6 @@ Built as the final project of the Code the Dream React course.
 
 ## Future Improvements
 
-- Mark completed todos as active again
-- Delete todos
 - Keep the user logged in after a page refresh
 - Dark mode
 - Unit tests with Vitest and React Testing Library
